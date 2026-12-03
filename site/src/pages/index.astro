@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import { getPosts, url, SITE_DESCRIPTION } from '../lib/site';
+import { getPosts, url } from '../lib/site';
 const posts = (await getPosts()).slice(0, 10);
 ---
 <Base>
   <section class="hero">
     <h1>FALKATRAZ</h1>
-    <p>{SITE_DESCRIPTION}</p>
   </section>
   <h2 class="section-title">Ultimi articoli</h2>
   <PostList posts={posts} />
