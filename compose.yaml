@@ -1,0 +1,39 @@
+# Sviluppo:  docker compose watch            -> http://localhost:4321
+# Anteprima: docker compose --profile preview up --build preview -> http://localhost:8080
+name: falkatraz
+
+services:
+  dev:
+    build:
+      context: ./site
+      target: dev
+    ports:
+      - "127.0.0.1:4321:4321"   # solo dal tuo PC, non dalla rete
+    develop:
+      watch:
+        - action: sync
+          path: ./site/src
+          target: /app/src
+        - action: sync
+          path: ./site/public
+          target: /app/public
+        - action: sync+restart
+          path: ./site/astro.config.mjs
+          target: /app/astro.config.mjs
+        - action: rebuild
+          path: ./site/package.json
+        - action: rebuild
+          path: ./site/package-lock.json
+
+  preview:
+    profiles: [preview]
+    build:
+      context: ./site
+      target: preview
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

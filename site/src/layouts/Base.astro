@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { SITE_TITLE, SITE_DESCRIPTION, url } from '../lib/site';
+
+interface Props { title?: string; description?: string }
+const { title, description = SITE_DESCRIPTION } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/archivio/', label: 'Archivio' },
+  { href: '/tag/', label: 'Tag' },
+  { href: '/cerca/', label: 'Cerca' },
+  { href: '/chi-sono/', label: 'Chi sono' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('/rss.xml')} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{fullTitle}</title>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Vai al contenuto</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href={url('/')}>FALKATRAZ</a>
+        <nav aria-label="Principale">
+          {nav.map((n) => (
+            <a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} FALKATRAZ</span>
+        <a href={url('/rss.xml')}>RSS</a>
+      </div>
+    </footer>
+  </body>
+</html>

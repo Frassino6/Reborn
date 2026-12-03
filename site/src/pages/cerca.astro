@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Cerca">
+  <link slot="head" rel="stylesheet" href={url('/pagefind/pagefind-ui.css')} />
+  <h1>Cerca</h1>
+  <div id="search" data-bundle={url('/pagefind/')}></div>
+  <noscript><p>La ricerca richiede JavaScript.</p></noscript>
+  {import.meta.env.DEV && (
+    <p class="muted">In sviluppo l'indice di ricerca non esiste: viene creato da <code>npm run build</code>. Provala con il profilo <code>preview</code>.</p>
+  )}
+  <script is:inline src={url('/pagefind/pagefind-ui.js')}></script>
+  <script is:inline src={url('/js/search.js')}></script>
+</Base>

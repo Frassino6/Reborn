@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, monthName, url, type Post } from '../../lib/site';
+
+const posts = await getPosts();
+// anno -> mese -> articoli (già in ordine decrescente)
+const byYear = new Map<number, Map<number, Post[]>>();
+for (const p of posts) {
+  const y = p.data.date.getFullYear();
+  const m = p.data.date.getMonth();
+  if (!byYear.has(y)) byYear.set(y, new Map());
+  const months = byYear.get(y)!;
+  if (!months.has(m)) months.set(m, []);
+  months.get(m)!.push(p);
+}
+---
+<Base title="Archivio">
+  <h1>Archivio</h1>
+  <p class="muted">{posts.length} articoli</p>
+  {[...byYear].map(([year, months]) => (
+    <section class="archive-year" id={`y${year}`}>
+      <h2>{year}</h2>
+      {[...months].map(([, list]) => (
+        <div class="archive-month">
+          <h3>{monthName(list[0].data.date)}</h3>
+          <ul>
+            {list.map((p) => (
+              <li>
+                <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+                <a href={url(`/blog/${p.id}/`)}>{p.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  ))}
+</Base>
