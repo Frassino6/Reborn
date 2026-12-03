@@ -18,6 +18,9 @@ services:
           path: ./site/public
           target: /app/public
         - action: sync+restart
+          path: ./site/archivio
+          target: /app/archivio
+        - action: sync+restart
           path: ./site/astro.config.mjs
           target: /app/astro.config.mjs
         - action: rebuild

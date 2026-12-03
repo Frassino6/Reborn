@@ -1,5 +1,12 @@
 .env
 .env.*
 !.env.example
+# Backup originale del vecchio blog: resta solo in locale, mai su GitHub
+/backup/
+*.rar
+
+# Configurazione locale dell'app Claude (anteprima del sito)
+/.claude/
+
 .DS_Store
 Thumbs.db

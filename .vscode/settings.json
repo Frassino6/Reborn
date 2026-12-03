@@ -1,0 +1,21 @@
+{
+  // L'archivio originale contiene migliaia di file: VS Code non li sorveglia
+  // e non ci cerca dentro, ma restano visibili nell'elenco dei file.
+  "files.watcherExclude": {
+    "**/site/archivio/**": true,
+    "**/site/public/files/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.astro/**": true
+  },
+  "search.exclude": {
+    "**/site/archivio/**": true,
+    "**/site/public/files/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.astro/**": true,
+    "**/package-lock.json": true
+  },
+  "files.eol": "\n",
+  "editor.tabSize": 2
+}

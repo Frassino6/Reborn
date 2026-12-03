@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
-import { getPosts, tagSlug, type Post } from '../../lib/site';
+import { getPosts, tagLabel, tagSlug, type Post } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -16,8 +16,8 @@ export async function getStaticPaths() {
 }
 const { name, posts } = Astro.props;
 ---
-<Base title={`#${name}`}>
-  <h1>#{name}</h1>
+<Base title={tagLabel(name)}>
+  <h1>{tagLabel(name)}</h1>
   <p class="muted">{posts.length} articoli</p>
   <PostList posts={posts} />
 </Base>

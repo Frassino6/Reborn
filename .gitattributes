@@ -1,0 +1,5 @@
+# Archivio originale del vecchio blog: copie identiche, da non alterare mai.
+# "-text" impedisce a Git di convertire i fine riga (CRLF/LF) o altro.
+site/archivio/**        -text -diff
+site/public/files/**    -text -diff
+site/public/gallery/**  -text -diff

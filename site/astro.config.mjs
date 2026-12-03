@@ -14,13 +14,18 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        // Gli articoli dell'archivio mostrano anche immagini ospitate altrove
+        "img-src 'self' data: https:",
+        // ...e video YouTube incorporati
+        "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
       // Pagefind (ricerca) usa WebAssembly
       scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+      // Gli articoli originali usano attributi style="…" (allineamenti, misure)
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
     },
   },
 });

@@ -1,10 +1,10 @@
 ---
-import { tagSlug, url } from '../lib/site';
+import { tagLabel, tagSlug, url } from '../lib/site';
 interface Props { tags: string[] }
 const { tags } = Astro.props;
 ---
 {tags.length > 0 && (
   <ul class="tags">
-    {tags.map((t) => <li><a href={url(`/tag/${tagSlug(t)}/`)}>#{t}</a></li>)}
+    {tags.map((t) => <li><a href={url(`/tag/${tagSlug(t)}/`)}>{tagLabel(t)}</a></li>)}
   </ul>
 )}

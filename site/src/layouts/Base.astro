@@ -27,6 +27,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('/rss.xml')} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <title>{fullTitle}</title>
+    <!-- tema chiaro/scuro: va prima del corpo per evitare il lampo del tema sbagliato -->
+    <script is:inline src={url('/js/tema.js')}></script>
     <slot name="head" />
   </head>
   <body>
@@ -38,6 +40,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           {nav.map((n) => (
             <a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
+          <button id="tema" class="theme-toggle" type="button" hidden aria-label="Cambia tema">☾</button>
         </nav>
       </div>
     </header>

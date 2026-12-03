@@ -3,7 +3,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export const SITE_TITLE = 'FALKATRAZ';
 export const SITE_DESCRIPTION = 'Un archivio di articoli, vecchio stile.';
 
-export type Post = CollectionEntry<'blog'>;
+/** Articolo nuovo (Markdown) o del vecchio blog (archivio originale). */
+export type Post = CollectionEntry<'blog'> | CollectionEntry<'archivio'>;
 
 /** Link che rispetta il `base` (necessario su GitHub Pages /nome-repo/). */
 export function url(path = '/'): string {
@@ -13,12 +14,19 @@ export function url(path = '/'): string {
 
 /** Articoli pubblicati, dal più recente. Le bozze si vedono solo in dev. */
 export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  const visible = ({ data }: Post) => import.meta.env.DEV || !data.draft;
+  const posts: Post[] = [
+    ...(await getCollection('blog', visible)),
+    ...(await getCollection('archivio', visible)),
+  ];
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export const tagSlug = (tag: string) =>
-  tag.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+/** Una sola regola per gli indirizzi dei tag, condivisa con l'archivio. */
+export { tagSlug } from './archivio';
+
+/** Etichetta di un tag con il cancelletto, senza raddoppiarlo (alcune categorie lo hanno già). */
+export const tagLabel = (tag: string) => (tag.startsWith('#') ? tag : `#${tag}`);
 
 const dateFmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 const monthFmt = new Intl.DateTimeFormat('it-IT', { month: 'long' });
