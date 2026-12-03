@@ -1,13 +1,13 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getPosts, SITE_TITLE, SITE_DESCRIPTION } from '../lib/site';
+import { getPosts, SITE_TITLE } from '../lib/site';
 
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return rss({
     title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    description: SITE_TITLE, // obbligatoria nel formato RSS
     site: context.site!,
     items: posts.map((p) => ({
       title: p.data.title,

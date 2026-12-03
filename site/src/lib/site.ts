@@ -1,7 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const SITE_TITLE = 'FALKATRAZ';
-export const SITE_DESCRIPTION = 'Un archivio di articoli, vecchio stile.';
 
 /** Articolo nuovo (Markdown) o del vecchio blog (archivio originale). */
 export type Post = CollectionEntry<'blog'> | CollectionEntry<'archivio'>;
