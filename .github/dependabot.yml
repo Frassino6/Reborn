@@ -6,6 +6,10 @@ updates:
   - package-ecosystem: docker
     directory: /site
     schedule: { interval: weekly }
+    ignore:
+      # Le versioni dispari di Node non diventano mai LTS: restiamo sulle pari.
+      - dependency-name: node
+        versions: [">=25, <26", ">=27, <28", ">=29, <30"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

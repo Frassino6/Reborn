@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- dipendenze ----
-FROM node:24-alpine AS deps
+FROM node:26-alpine AS deps
 ENV ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /app
 RUN chown node:node /app
