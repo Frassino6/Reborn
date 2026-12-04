@@ -1,0 +1,21 @@
+// Worker del login e della pagina di gestione. Va protetto con Cloudflare Access (vedi GUIDA-AMMINISTRATORE.md).
+{
+  "name": "falkatraz-login",
+  "main": "src/login.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE_ORIGIN": "https://falkatraz.github.io",
+    "ACCESS_TEAM_DOMAIN": "https://falkatraz-redazione.cloudflareaccess.com",
+    "ACCESS_AUD": "9ac8b7f1e5f371e2a2ea67419216594d9a7ee50afba4d1f300829e81a653473c",
+    // Regola di Access che il Worker tiene allineata alla lista (solo quelle email ricevono il codice)
+    "CF_ACCOUNT_ID": "7fcb9406c1d9af83b24e33726fa0db9f",
+    "CF_ACCESS_POLICY_ID": "d4ee23fc-9423-4742-b104-2640150cc94d",
+    // Solo se la regola appartiene all'applicazione e non è "riutilizzabile"; altrimenti lascia vuoto
+    "CF_ACCESS_APP_ID": ""
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "falkatraz-redazione", "database_id": "90441f38-d498-46ca-92ae-5ee7612ed363" }]
+  // Segreti (wrangler secret put, mai nel repo): SESSION_SECRET, ADMIN_EMAILS, CF_API_TOKEN (solo permessi Access)
+}

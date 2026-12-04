@@ -1,0 +1,17 @@
+// Worker filtro tra il pannello e GitHub. Pubblico: ogni richiesta deve portare una sessione firmata.
+{
+  "name": "falkatraz-api",
+  "main": "src/api.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE_ORIGIN": "https://falkatraz.github.io",
+    "REPO": "falkatraz/falkatraz.github.io",
+    "BRANCH": "main",
+    "GITHUB_APP_ID": "6056698"
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "falkatraz-redazione", "database_id": "90441f38-d498-46ca-92ae-5ee7612ed363" }]
+  // Segreti (wrangler secret put, mai nel repo): SESSION_SECRET (uguale al login), ADMIN_EMAILS, GITHUB_APP_PRIVATE_KEY
+}

@@ -1,0 +1,16 @@
+{
+  "name": "falkatraz-redazione",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "deploy:login": "wrangler deploy -c wrangler.login.jsonc",
+    "deploy:api": "wrangler deploy -c wrangler.api.jsonc"
+  },
+  "dependencies": {
+    "graphql": "^16.12.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

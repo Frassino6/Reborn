@@ -104,6 +104,7 @@ time { font: 0.85rem var(--sans); color: var(--muted); }
 .more { font-family: var(--sans); margin-top: 2rem; }
 
 .post header { margin-bottom: 2rem; }
+.post .firma { margin: -0.5rem 0 1rem; color: var(--muted); font: italic 0.95rem var(--sans); }
 .prose > :first-child { margin-top: 0; }
 .prose h2 { margin-top: 2.2rem; }
 .prose blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <!--
+      Il pannello parla solo con il sito stesso e con il robot (falkatraz-api) su Cloudflare.
+      Gli indirizzi dei Worker si aggiornano insieme a config.yml (vedi redazione/GUIDA-AMMINISTRATORE.md).
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' data: blob: https://falkatraz-api.falkatraz-redazione.workers.dev; img-src 'self' data: blob: https:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>Redazione · FALKATRAZ</title>
+  </head>
+  <body>
+    <script type="module" src="./cms/pannello.js"></script>
+  </body>
+</html>

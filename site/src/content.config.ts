@@ -10,6 +10,8 @@ const postSchema = z.object({
   date: z.coerce.date(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
+  /** Firma facoltativa scelta da chi scrive (es. un nome di battaglia). */
+  firma: z.string().trim().max(80).optional(),
 });
 
 /** Articoli nuovi, scritti in Markdown. */

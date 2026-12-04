@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Pannello copiato da node_modules (scripts/copia-cms.mjs)
+public/admin/cms/

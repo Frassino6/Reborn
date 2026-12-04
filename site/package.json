@@ -3,12 +3,16 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "predev": "node scripts/costruisci-pannello.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/costruisci-pannello.mjs",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.10",
     "@astrojs/rss": "^4.0.20",
+    "@sveltia/cms": "5.4.0",
     "astro": "^7.4.14",
     "pagefind": "^1.6.0"
   }

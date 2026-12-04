@@ -1,0 +1,95 @@
+# Configurazione del pannello di scrittura (Sveltia CMS).
+# Il pannello NON parla direttamente con GitHub: passa dal robot su Cloudflare (cartella redazione/),
+# che controlla chi sei e lascia scrivere solo articoli e immagini del blog.
+
+backend:
+  name: github
+  repo: falkatraz/falkatraz.github.io
+  branch: main
+  # Il robot fa le veci dell'API di GitHub
+  api_root: https://falkatraz-api.falkatraz-redazione.workers.dev/api/v3
+  # La finestrella di accesso (codice via email, Cloudflare Access)
+  base_url: https://falkatraz-login.falkatraz-redazione.workers.dev
+  auth_endpoint: auth
+  commit_messages:
+    create: 'Nuovo articolo: {{slug}}'
+    update: 'Modifica articolo: {{slug}}'
+    delete: 'Cancella articolo: {{slug}}'
+    uploadMedia: 'Carica immagine: {{path}}'
+    deleteMedia: 'Cancella immagine: {{path}}'
+
+site_url: https://falkatraz.github.io
+display_url: https://falkatraz.github.io
+
+# Immagini: finiscono in site/public/images/blog e sul sito si vedono come /images/blog/...
+media_folder: site/public/images/blog
+public_folder: /images/blog
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      # Nomi dei file in minuscolo e senza spazi (il robot accetta solo questi)
+      slugify_filename: true
+      # Ogni foto viene ricodificata in WebP: si perdono i dati nascosti (EXIF), compresa la posizione GPS
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
+# Indirizzi degli articoli: solo lettere minuscole, numeri e trattini
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  - name: blog
+    label: Articoli
+    label_singular: Articolo
+    folder: site/src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{title}}'
+    summary: '{{title}} · {{date}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - name: title
+        label: Titolo
+        widget: string
+      - name: firma
+        label: Firma (facoltativa)
+        hint: Come vuoi firmare l'articolo, per esempio un nome di battaglia. Si vede sotto il titolo. Lascia vuoto per non firmare.
+        widget: string
+        required: false
+      - name: description
+        label: Riassunto
+        hint: Una o due righe. Si vede nell'elenco degli articoli e nell'RSS.
+        widget: text
+      - name: date
+        label: Data
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - name: tags
+        label: Tag
+        hint: Parole chiave, una per volta.
+        widget: list
+        required: false
+        default: []
+      - name: draft
+        label: Bozza (non pubblicare ancora)
+        widget: boolean
+        required: false
+        default: false
+      - name: body
+        label: Testo
+        widget: markdown

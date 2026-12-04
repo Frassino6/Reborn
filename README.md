@@ -26,4 +26,6 @@ Anteprima della versione di produzione (build + ricerca + header di sicurezza), 
 docker compose --profile preview up --build preview
 ```
 
-Nuovo articolo: un file `.md` in `site/src/content/blog/`. Il push su `main` pubblica su GitHub Pages.
+Nuovo articolo: dal pannello [falkatraz.github.io/admin](https://falkatraz.github.io/admin/) (guida: [redazione/GUIDA-REDAZIONE.md](redazione/GUIDA-REDAZIONE.md)), oppure un file `.md` in `site/src/content/blog/`. Il push su `main` pubblica su GitHub Pages.
+
+Gestione della redazione (chi può scrivere, registro, emergenze): [redazione/GUIDA-AMMINISTRATORE.md](redazione/GUIDA-AMMINISTRATORE.md).
