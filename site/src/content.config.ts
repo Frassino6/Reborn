@@ -6,7 +6,8 @@ import { readArchive } from './lib/archivio';
 
 const postSchema = z.object({
   title: z.string(),
-  description: z.string(),
+  /** Riassunto facoltativo: vuoto non mostra nulla sotto il titolo. */
+  description: z.string().trim().default(""),
   date: z.coerce.date(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),

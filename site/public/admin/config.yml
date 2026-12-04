@@ -75,9 +75,10 @@ collections:
         widget: string
         required: false
       - name: description
-        label: Riassunto
-        hint: Una o due righe. Si vede nell'elenco degli articoli e nell'RSS.
+        label: Riassunto (facoltativo)
+        hint: Una o due righe. Si vede nell'elenco degli articoli e nell'RSS. Puoi lasciarlo vuoto.
         widget: text
+        required: false
       - name: date
         label: Data
         widget: datetime
