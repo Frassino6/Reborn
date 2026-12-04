@@ -43,4 +43,5 @@ Per modificare o cancellare un articolo aprilo dall'elenco: modifichi e salvi, o
 - **Il sito tiene la cronologia:** un articolo cancellato sparisce dal sito, ma resta nello storico del repository, che è pubblico. Se devi far sparire qualcosa del tutto, chiedi a chi gestisce il sito.
 - **L'HTML scritto a mano viene tolto:** script, iframe e moduli incollati nel testo non vengono pubblicati. Per i video incolla semplicemente il link.
 - **Proteggi la tua email:** chi entra nella tua email può pubblicare a nome del collettivo. Attiva la verifica in due passaggi sulla tua casella.
+- **Tema chiaro o scuro:** menu in alto a destra → **Impostazioni** → **Tema**. "Automatico" segue l'impostazione del tuo telefono o computer.
 - **Su un computer non tuo:** alla fine esci dal pannello (menu in alto a destra → Esci) e chiudi il browser.
