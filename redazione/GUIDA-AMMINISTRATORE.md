@@ -35,7 +35,7 @@ Apri **https://falkatraz-login.falkatraz-redazione.workers.dev/gestione** e acce
 | Sapere chi ha pubblicato cosa | Guarda il **Registro**: accessi, pubblicazioni (con i file toccati), tentativi bloccati. Ora UTC. Le voci più vecchie di **90 giorni** si cancellano da sole (la lista di chi può pubblicare invece non scade). |
 | Controllare i posti del piano Free | Zero Trust → **Settings** → **Account**: "N / 50 seats". Il piano Free non manda avvisi: dai un'occhiata ogni tanto. Con la lista sincronizzata non si supera il numero di persone del collettivo. |
 | Fermare tutto subito | **Sospendi la pubblicazione per tutti**: nessuno pubblica, modifica o cancella finché non riattivi. |
-| Cancellare un articolo | Dal pannello (`/admin`), come chiunque altro, oppure da GitHub. Sparisce dal sito in circa 2 minuti. |
+| Cancellare un articolo | Dal pannello (`/admin`), come chiunque altro, oppure da GitHub. Sparisce dal sito in circa 2 minuti. **Le sue immagini restano**: se servono via anche quelle, cancellale a parte dalla sezione immagini del pannello. |
 
 ## Emergenze
 
@@ -100,5 +100,5 @@ Cartella `redazione/`. I comandi `npx wrangler …` girano dal computer dell'amm
 
 ## Sviluppo
 
-- Test del robot: `cd redazione && npm test` (36 test, compresi i tentativi di attacco).
+- Test del robot: `cd redazione && npm test` (43 test, compresi i tentativi di attacco).
 - Il pannello viene impacchettato dentro il sito da `site/scripts/costruisci-pannello.mjs`, senza CDN esterni, e gira da solo prima di `dev` e `build`.
