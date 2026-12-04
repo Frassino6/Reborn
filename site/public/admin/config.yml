@@ -2,6 +2,11 @@
 # Il pannello NON parla direttamente con GitHub: passa dal robot su Cloudflare (cartella redazione/),
 # che controlla chi sei e lascia scrivere solo articoli e immagini del blog.
 
+# Nome e logo nella schermata di accesso (al posto di "Sveltia CMS")
+app_title: FALKATRAZ
+logo:
+  src: /favicon.svg
+
 backend:
   name: github
   repo: falkatraz/falkatraz.github.io
