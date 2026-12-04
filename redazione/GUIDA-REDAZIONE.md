@@ -7,7 +7,7 @@ Guida per chi scrive. Non serve nessun account: basta la tua email, a patto che 
 1. Apri **https://falkatraz.github.io/admin/** (va bene anche dal telefono).
 2. Vedi la F arancione e la scritta FALKATRAZ. Premi **"Accedi con GitHub"**.
    *Non ti serve un account GitHub*: è solo il nome del pulsante. Non si apre GitHub.
-3. Si apre una piccola finestra. Scrivi **la tua email** e premi invio.
+3. Si apre una piccola finestra di **Cloudflare** (in alto c'è scritto *falkatraz-redazione*): è il servizio che manda il codice. *Non devi creare nessun account Cloudflare.* Scrivi **la tua email** e premi il pulsante per ricevere il codice.
 4. Ti arriva una mail con un **codice**. Copialo nella finestra.
 5. La finestra si chiude da sola e sei dentro.
 
