@@ -91,7 +91,8 @@ function pagina(titolo, corpo, { nonce, status = 200 } = {}) {
         'Content-Type': 'text/html; charset=utf-8',
         'Content-Security-Policy': csp,
         'Cache-Control': 'no-store',
-        'Referrer-Policy': 'no-referrer',
+        // Non "no-referrer": con quello i browser mandano "Origin: null" nei POST e il controllo qui sotto rifiuterebbe tutto
+        'Referrer-Policy': 'same-origin',
         'X-Content-Type-Options': 'nosniff',
       },
     },

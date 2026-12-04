@@ -389,3 +389,9 @@ test('Access: la chiave Cloudflare non compare mai nella pagina', async () => {
   const t = await (await chiamaLogin('/gestione', { jwt: await ADMIN_JWT() })).text();
   assert.ok(!t.includes('cf-token-finto'));
 });
+
+test('gestione: la politica referrer lascia ai browser un Origin vero nei moduli', async () => {
+  // Con "no-referrer" i browser mandano "Origin: null" e ogni pulsante di /gestione verrebbe rifiutato
+  const r = await chiamaLogin('/gestione', { jwt: await ADMIN_JWT() });
+  assert.equal(r.headers.get('Referrer-Policy'), 'same-origin');
+});
